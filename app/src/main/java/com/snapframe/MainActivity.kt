@@ -84,6 +84,105 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        buildWelcomeScreen()
+    }
+
+    private fun buildWelcomeScreen() {
+        val root = ScrollView(this).apply {
+            isFillViewport = true
+            setBackgroundColor(Color.rgb(22, 4, 11))
+        }
+        val page = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(28, 44, 28, 28)
+            gravity = Gravity.CENTER_HORIZONTAL
+            setBackgroundColor(Color.rgb(22, 4, 11))
+            minimumHeight = resources.displayMetrics.heightPixels
+        }
+
+        page.addView(TextView(this).apply {
+            text = "SNAPFRAME"
+            textSize = 38f
+            typeface = Typeface.create("serif", Typeface.BOLD)
+            setTextColor(Color.rgb(221, 184, 107))
+            gravity = Gravity.CENTER
+        })
+        page.addView(TextView(this).apply {
+            text = "Your memories, beautifully framed."
+            textSize = 16f
+            typeface = Typeface.create("serif", Typeface.ITALIC)
+            setTextColor(Color.rgb(247, 235, 213))
+            gravity = Gravity.CENTER
+            setPadding(0, 8, 0, 32)
+        })
+
+        val frame = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 18, 20, 18)
+            setBackgroundColor(Color.rgb(39, 8, 19))
+            gravity = Gravity.CENTER
+        }
+        frame.addView(TextView(this).apply {
+            text = "PHOTO BOOTH"
+            textSize = 13f
+            typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            setTextColor(Color.rgb(221, 184, 107))
+            gravity = Gravity.CENTER
+        })
+        frame.addView(TextView(this).apply {
+            text = "10"
+            textSize = 54f
+            typeface = Typeface.create("serif", Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+        })
+        frame.addView(TextView(this).apply {
+            text = "beautiful frame designs"
+            textSize = 13f
+            setTextColor(Color.rgb(247, 235, 213))
+            gravity = Gravity.CENTER
+        })
+        page.addView(frame, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 18 })
+
+        fun addGoldButton(label: String, action: () -> Unit) {
+            page.addView(Button(this).apply {
+                text = label
+                textSize = 17f
+                typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+                setTextColor(Color.rgb(22, 4, 11))
+                setBackgroundColor(Color.rgb(221, 184, 107))
+                setOnClickListener { action() }
+            }, LinearLayout.LayoutParams(-1, 58).apply { bottomMargin = 10 })
+        }
+
+        fun addOutlineButton(label: String, action: () -> Unit) {
+            page.addView(Button(this).apply {
+                text = label
+                textSize = 15f
+                setTextColor(Color.rgb(247, 235, 213))
+                setBackgroundColor(Color.rgb(59, 7, 24))
+                setOnClickListener { action() }
+            }, LinearLayout.LayoutParams(-1, 52).apply { bottomMargin = 8 })
+        }
+
+        addGoldButton("STEP INSIDE") { buildTemplateScreen() }
+        addOutlineButton("BROWSE TEMPLATES") { buildTemplateScreen() }
+        addOutlineButton("IMPORT YOUR OWN FRAME") { buildTemplateScreen(); pickImage.launch("image/*") }
+        addOutlineButton("MY TEMPLATES") { buildTemplateScreen(); showSavedTemplates() }
+
+        page.addView(TextView(this).apply {
+            text = "OFFLINE  ·  PRIVATE  ·  INSTANT"
+            textSize = 10f
+            setTextColor(Color.rgb(221, 184, 107))
+            gravity = Gravity.CENTER
+            setPadding(0, 20, 0, 0)
+        })
+
+        root.addView(page)
+        setContentView(root)
+    }
+
+    private fun buildTemplateScreen() {
         buildScreen()
     }
 
@@ -93,13 +192,26 @@ class MainActivity : ComponentActivity() {
             setPadding(18, 22, 18, 14)
             setBackgroundColor(Color.rgb(39, 8, 19))
         }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        header.addView(Button(this).apply {
+            text = "‹ HOME"
+            textSize = 12f
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.rgb(59, 7, 24))
+            setOnClickListener { buildWelcomeScreen() }
+        }, LinearLayout.LayoutParams(82, 44))
         val title = TextView(this).apply {
             text = "SNAPFRAME"
             textSize = 27f
             setTextColor(Color.rgb(224, 184, 103))
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+            gravity = Gravity.CENTER
         }
-        page.addView(title, LinearLayout.LayoutParams(-1, 42))
+        header.addView(title, LinearLayout.LayoutParams(0, 42, 1f))
+        page.addView(header)
         val subtitle = TextView(this).apply {
             text = "YOUR PERSONAL PHOTO BOOTH STUDIO"
             textSize = 11f
